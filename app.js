@@ -23,8 +23,8 @@ function renderTodos() {
   todos.forEach(todo => {
     const li = document.createElement("li");
     li.innerHTML = `
-      <input type="checkbox" onchange="toggleTodo(${todo.id})">
-      ${todo.text}
+       <input type="checkbox" ${todo.completed ? "checked" : ""} onchange="toggleTodo(${todo.id})">
+      <span style="${todo.completed ? "text-decoration: line-through; opacity: 0.5;" : ""}">${todo.text}</span>
       <button onclick="deleteTodo(${todo.id})">ลบ</button>
     `;
     list.appendChild(li);
