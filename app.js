@@ -1,50 +1,40 @@
 let todos = [];
-let nextId = 1; 
+let nextId = 1;
 
 function addTodo(text) {
-  const newTodo = {
-    id: nextId,
-    text: text,
-    completed: false
-  };
-  todos.push(newTodo);
+  todos.push({ id: nextId, text: text, completed: false });
   nextId++;
-  renderTodos(); 
+  renderTodos();
 }
 
 function deleteTodo(id) {
-  todos = todos.filter(todo => todo.id !== id);
+  todos = todos.filter(t => t.id !== id);
   renderTodos();
 }
 
 function toggleTodo(id) {
-  todos = todos.map(todo => {
-    if (todo.id === id) {
-      return { ...todo, completed: !todo.completed };
-    }
-    return todo;
-  });
+  todos = todos.map(t => t.id === id ? { ...t, completed: !t.completed } : t);
   renderTodos();
 }
 
 function renderTodos() {
   const list = document.getElementById("todo-list");
-  list.innerHTML = ""; 
-
+  list.innerHTML = "";
   todos.forEach(todo => {
     const li = document.createElement("li");
-
-
-    li.style.textDecoration = todo.completed ? "line-through" : "none";
-    li.style.color = todo.completed ? "gray" : "black";
-
     li.innerHTML = `
-      <input type="checkbox" ${todo.completed ? "checked" : ""}
-             onchange="toggleTodo(${todo.id})">
+      <input type="checkbox" onchange="toggleTodo(${todo.id})">
       ${todo.text}
       <button onclick="deleteTodo(${todo.id})">ลบ</button>
     `;
-
     list.appendChild(li);
   });
+}
+
+function handleAdd() {
+  const input = document.getElementById("input-text");
+  const text = input.value.trim();
+  if (text === "") return;
+  addTodo(text);
+  input.value = "";
 }
